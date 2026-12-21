@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hotaru — Japanese flashcards with FSRS</title>
+<meta name="description" content="Learn Japanese kanji and vocabulary with FSRS flashcards and home-screen widgets. Free on iOS and Android.">
+<meta name="theme-color" content="#1A1614">
+<link rel="icon" href="img/favicon.png">
+<link rel="apple-touch-icon" href="img/icon.png">
+<meta property="og:title" content="Hotaru — Japanese flashcards with FSRS">
+<meta property="og:description" content="Minimalist dark-mode Japanese flashcards. Home-screen widgets. FSRS algorithm. Free on iOS and Android.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="img/icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&family=Noto+Sans+JP:wght@500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#1A1614; --bg-2:#241F1C; --line:#3A332E;
+    --text:#FFFDF8; --muted:#B9AE9A;
+    --brand:#F0C25A; --brand-hover:#F6D580; --on-brand:#211F1B;
+  }
+  *{box-sizing:border-box;margin:0}
+  html{scroll-behavior:smooth}
+  body{background:var(--bg);color:var(--text);font-family:Nunito,system-ui,sans-serif;line-height:1.6;-webkit-font-smoothing:antialiased}
+  a{color:inherit}
+  .wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+
+  header{display:flex;align-items:center;justify-content:space-between;padding:20px 0}
+  .logo{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:800;font-size:1.5rem;letter-spacing:-.01em}
+  .logo img{height:38px;width:38px;border-radius:10px;display:block}
+  .lang{display:flex;gap:4px;font-size:.85rem}
+  .lang button{background:none;border:1px solid var(--line);color:var(--muted);font:inherit;padding:4px 12px;border-radius:999px;cursor:pointer}
+  .lang button[aria-pressed="true"]{background:var(--brand);border-color:var(--brand);color:var(--on-brand);font-weight:700}
+
+  .hero{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center;padding:40px 0 72px}
+  .jp{font-family:"Noto Sans JP",sans-serif;font-weight:700;color:var(--brand);letter-spacing:.3em;font-size:.95rem}
+  h1{font-size:clamp(2.1rem,5.5vw,3.4rem);line-height:1.1;font-weight:800;margin:10px 0 16px}
+  h1 em{font-style:normal;color:var(--brand)}
+  .lead{color:var(--muted);font-size:1.12rem;max-width:34em}
+  .stores{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+  .btn{display:inline-flex;align-items:center;gap:12px;padding:12px 22px;border-radius:14px;text-decoration:none;font-weight:800;font-size:1.05rem;transition:transform .15s,background .15s}
+  .btn small{display:block;font-size:.7rem;font-weight:600;opacity:.75;line-height:1.1}
+  .btn span{line-height:1.2}
+  .btn svg{width:26px;height:26px;flex:none}
+  .btn-primary{background:var(--brand);color:var(--on-brand)}
+  .btn-primary:hover{background:var(--brand-hover);transform:translateY(-2px)}
+  .btn-ghost{border:1.5px solid var(--line);background:var(--bg-2)}
+  .btn-ghost:hover{border-color:var(--brand);transform:translateY(-2px)}
+  .note{margin-top:14px;font-size:.88rem;color:var(--muted)}
+
+  .phone{justify-self:center;width:min(300px,70vw);border:8px solid #2E2723;border-radius:36px;overflow:hidden;box-shadow:0 30px 80px rgba(0,0,0,.55),0 0 90px rgba(240,194,90,.12)}
+  .phone img{display:block;width:100%;height:auto}
+
+  section{padding:56px 0;border-top:1px solid var(--line)}
+  h2{font-size:1.7rem;font-weight:800;margin-bottom:28px}
+  .features{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+  .card{background:var(--bg-2);border:1px solid var(--line);border-radius:18px;padding:22px}
+  .card h3{font-size:1.05rem;color:var(--brand);margin-bottom:6px}
+  .card p{color:var(--muted);font-size:.95rem}
+
+  .shots{display:flex;gap:18px;overflow-x:auto;padding-bottom:12px;scroll-snap-type:x mandatory}
+  .shots img{height:480px;width:auto;border-radius:20px;border:1px solid var(--line);scroll-snap-align:start;flex:none}
+
+  .cta{text-align:center}
+  .cta .stores{justify-content:center}
+
+  footer{border-top:1px solid var(--line);padding:28px 0 40px;color:var(--muted);font-size:.88rem;display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between}
+  footer a{text-decoration:none}
+  footer a:hover{color:var(--brand)}
+
+  html[lang="en"] [lang-only="es"],html[lang="es"] [lang-only="en"]{display:none!important}
+
+  @media (max-width:760px){
+    .hero{grid-template-columns:1fr;padding-top:12px;text-align:left}
+    .phone{order:-1}
+    .shots img{height:380px}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <a class="logo" href="./"><img src="img/icon.png" alt=""><span>hotaru</span></a>
+    <div class="lang" role="group" aria-label="Language">
+      <button data-l="en" aria-pressed="true">EN</button>
+      <button data-l="es" aria-pressed="false">ES</button>
+    </div>
+  </header>
+
+  <main>
+    <div class="hero">
+      <div>
+        <p class="jp">蛍 ・ ホタル</p>
+        <h1 lang-only="en">Japanese flashcards, <em>minimal</em> and dark.</h1>
+        <h1 lang-only="es">Tarjetas de japonés, <em>minimalistas</em> y oscuras.</h1>
+        <p class="lead" lang-only="en">Learn kanji and vocabulary with the FSRS spaced-repetition algorithm and widgets right on your home screen. Free on iOS and Android.</p>
+        <p class="lead" lang-only="es">Aprende kanji y vocabulario con el algoritmo de repetición espaciada FSRS y widgets en tu pantalla de inicio. Gratis en iOS y Android.</p>
+        <div class="stores">
+          <a class="btn btn-primary" href="https://apps.apple.com/app/id6819893510">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M16.37 12.6c-.03-2.7 2.2-4 2.3-4.06-1.25-1.83-3.2-2.08-3.9-2.1-1.65-.17-3.23.98-4.07.98-.85 0-2.14-.96-3.52-.93-1.8.03-3.48 1.06-4.4 2.67-1.9 3.3-.49 8.14 1.34 10.8.9 1.3 1.96 2.76 3.36 2.7 1.35-.05 1.86-.87 3.5-.87 1.63 0 2.1.87 3.53.84 1.46-.02 2.38-1.32 3.27-2.63 1.03-1.5 1.45-2.97 1.48-3.04-.03-.01-2.84-1.09-2.87-4.33zM13.7 4.6c.74-.9 1.24-2.15 1.1-3.4-1.07.04-2.37.71-3.14 1.61-.69.8-1.29 2.07-1.13 3.29 1.2.09 2.42-.61 3.17-1.5z"/></svg>
+            <span><small>Download on the</small>App Store</span>
+          </a>
+          <a class="btn btn-ghost" href="https://play.google.com/store/apps/details?id=app.hotaru.cards">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M3.6 2.1c-.3.2-.5.6-.5 1.1v17.6c0 .5.2.9.5 1.1l9.9-9.9L3.6 2.1zm10.9 8.8 2.7-2.7L5.6 1.6c-.4-.2-.8-.2-1.1 0l10 9.3zm0 2.2-10 9.3c.3.2.7.2 1.1 0l11.6-6.6-2.7-2.7zm5-3.6-2.3 1.3 2.9 2.7 1.9-1.1c.7-.4.7-1.4 0-1.8l-2.5-1.1z"/></svg>
+            <span><small>Get it on</small>Google Play</span>
+          </a>
+        </div>
+        <p class="note" lang-only="en">Hiragana, Katakana, N5 and half of N4 are free. One-time Premium purchase, no subscription.</p>
+        <p class="note" lang-only="es">Hiragana, Katakana, N5 y la mitad de N4 son gratis. Premium es un pago único, sin suscripción.</p>
+      </div>
+      <div class="phone" lang-only="en"><img src="img/en-02-card-front.png" alt="A Hotaru flashcard in dark mode"></div>
+      <div class="phone" lang-only="es"><img src="img/en-02-card-front.png" alt="Una tarjeta de Hotaru en modo oscuro"></div>
+    </div>
+
+    <section>
+      <h2 lang-only="en">Built for actually studying</h2>
+      <h2 lang-only="es">Pensada para estudiar de verdad</h2>
+      <div class="features" lang-only="en">
+        <div class="card"><h3>FSRS algorithm</h3><p>Each card comes back right before you'd forget it. Fewer reviews, better recall.</p></div>
+        <div class="card"><h3>Home-screen widgets</h3><p>A quick card, the kanji of the day, your streak and what's due today — without opening the app.</p></div>
+        <div class="card"><h3>Ready-made decks</h3><p>Hiragana, Katakana, N5, N4 and N3 with audio and images, split into topics.</p></div>
+        <div class="card"><h3>Your own decks</h3><p>Import Anki (.apkg) decks or create your own cards with audio and images.</p></div>
+        <div class="card"><h3>Furigana &amp; audio</h3><p>Read kanji without getting stuck and hear every card read aloud.</p></div>
+        <div class="card"><h3>Calm by design</h3><p>Dark mode, adjustable text size, no pressure streaks or pushy notifications.</p></div>
+      </div>
+      <div class="features" lang-only="es">
+        <div class="card"><h3>Algoritmo FSRS</h3><p>Cada tarjeta vuelve justo antes de que la olvides. Menos repasos, más memoria.</p></div>
+        <div class="card"><h3>Widgets en tu inicio</h3><p>Una tarjeta rápida, el kanji del día, tu racha y lo que te toca hoy, sin abrir la app.</p></div>
+        <div class="card"><h3>Mazos listos</h3><p>Hiragana, Katakana, N5, N4 y N3 con audio e imágenes, divididos por temas.</p></div>
+        <div class="card"><h3>Tus propios mazos</h3><p>Importa mazos de Anki (.apkg) o crea tus tarjetas con audio e imagen.</p></div>
+        <div class="card"><h3>Furigana y audio</h3><p>Lee los kanji sin trabarte y escucha cada tarjeta en voz alta.</p></div>
+        <div class="card"><h3>Tranquila por diseño</h3><p>Modo oscuro, tamaño de texto ajustable, sin rachas que presionan ni notificaciones insistentes.</p></div>
+      </div>
+    </section>
+
+    <section>
+      <h2 lang-only="en">A look inside</h2>
+      <h2 lang-only="es">Un vistazo por dentro</h2>
+      <div class="shots" lang-only="en">
+        <img src="img/en-01-decks.png" alt="Deck list" loading="lazy">
+        <img src="img/en-06-widgets.png" alt="Home-screen widgets" loading="lazy">
+        <img src="img/en-04-stats-today.png" alt="Statistics" loading="lazy">
+      </div>
+      <div class="shots" lang-only="es">
+        <img src="img/en-01-decks.png" alt="Lista de mazos" loading="lazy">
+        <img src="img/en-06-widgets.png" alt="Widgets en la pantalla de inicio" loading="lazy">
+        <img src="img/en-04-stats-today.png" alt="Estadísticas" loading="lazy">
+      </div>
+    </section>
+
+    <section class="cta">
+      <h2 lang-only="en">Start today. It's free.</h2>
+      <h2 lang-only="es">Empieza hoy. Es gratis.</h2>
+      <div class="stores">
+        <a class="btn btn-primary" href="https://apps.apple.com/app/id6819893510"><span><small>Download on the</small>App Store</span></a>
+        <a class="btn btn-ghost" href="https://play.google.com/store/apps/details?id=app.hotaru.cards"><span><small>Get it on</small>Google Play</span></a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <span>© 2026 Hotaru</span>
+    <span>
+      <a href="https://hotaru-server-316680751411.southamerica-east1.run.app/privacy"><span lang-only="en">Privacy</span><span lang-only="es">Privacidad</span></a> ·
+      <a href="https://hotaru-server-316680751411.southamerica-east1.run.app/support"><span lang-only="en">Support</span><span lang-only="es">Soporte</span></a> ·
+      <a href="mailto:hotaru.app.srs@gmail.com">hotaru.app.srs@gmail.com</a>
+    </span>
+  </footer>
+</div>
+
+<script>
+  (function(){
+    var d=document.documentElement, btns=document.querySelectorAll('.lang button');
+    function set(l){
+      d.lang=l;
+      btns.forEach(function(b){b.setAttribute('aria-pressed',b.dataset.l===l)});
+      try{localStorage.setItem('l',l)}catch(e){}
+    }
+    var saved=null; try{saved=localStorage.getItem('l')}catch(e){}
+    set(saved||((navigator.language||'en').toLowerCase().indexOf('es')===0?'es':'en'));
+    btns.forEach(function(b){b.addEventListener('click',function(){set(b.dataset.l)})});
+  })();
+</script>
+</body>
+</html>
